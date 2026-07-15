@@ -1,0 +1,69 @@
+{
+  "name": "figure-create",
+  "version": "1.1.0",
+  "private": true,
+  "description": "画境本地生图桌面工作台",
+  "author": "FigureCreate",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "node server.js",
+    "smoke:electron": "electron . --smoke-test",
+    "test": "node --test",
+    "dist:portable": "electron-builder --win portable --x64",
+    "dist:installer": "electron-builder --config electron-builder-installer.yml --win nsis --x64"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "build": {
+    "appId": "com.figurecreate.desktop",
+    "productName": "FigureCreate",
+    "copyright": "Copyright © 2026 FigureCreate",
+    "asar": true,
+    "compression": "maximum",
+    "artifactName": "FigureCreate-${version}-portable.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "public/**/*",
+      "lib/**/*",
+      "server.js",
+      "package.json",
+      "!config.local.json",
+      "!config.local.json.example",
+      "!data/**/*",
+      "!test/**/*",
+      "!dist/**/*",
+      "!*.log",
+      "!preview.png"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "FigureCreate"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  },
+  "devDependencies": {
+    "electron": "^43.1.0",
+    "electron-builder": "^26.15.3"
+  }
+}

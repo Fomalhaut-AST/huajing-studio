@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f5f6">
+  <title>画境 · 本地生图工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.1L5 10l5.1 1.9L12 17l1.9-5.1L19 10l-5.1-1.9Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m15 4 5 5L8 21l-5-5Z"/><path d="m6 4 1-2 1 2 2 1-2 1-1 2-1-2-2-1ZM19 16l.5-1 .5 1 1 .5-1 .5-.5 1-.5-1-1-.5Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 2.9 1.8 17a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 2.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand" aria-label="画境本地生图工作台">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">画境</span>
+      <span class="brand-subtitle">本地生图工作台</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="connection" id="connectionStatus" data-state="checking">
+        <span class="connection-dot"></span>
+        <span id="connectionText">正在检查</span>
+        <span class="model-label" id="modelLabel">gpt-5.5</span>
+      </div>
+      <button class="icon-text-button" id="settingsButton" type="button" data-testid="settings-button" aria-label="设置" title="设置">
+        <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+        <span>设置</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="composer" aria-labelledby="createHeading">
+      <div class="composer-heading">
+        <div>
+          <p class="eyebrow">CREATE</p>
+          <h1 id="createHeading">生成新图像</h1>
+        </div>
+        <span class="draft-state" id="draftState">未生成</span>
+      </div>
+
+      <div class="field prompt-field">
+        <div class="field-label-row">
+          <label for="promptInput">提示词</label>
+          <button class="quiet-button" id="reviewButton" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-wand"></use></svg>
+            <span>润色</span>
+          </button>
+        </div>
+        <textarea id="promptInput" maxlength="12000" placeholder="描述你想生成的画面" data-testid="prompt-input"></textarea>
+        <div class="character-count"><span id="characterCount">0</span> / 12000</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <span class="field-label">参考素材</span>
+          <span class="field-meta" id="attachmentMeta">0 / 12</span>
+        </div>
+        <button class="drop-zone" id="dropZone" type="button" data-testid="upload-zone">
+          <span class="drop-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+          <span class="drop-main">添加图片或文件</span>
+          <span class="drop-meta">单个不超过 20 MB</span>
+        </button>
+        <input id="fileInput" class="visually-hidden" type="file" multiple accept="image/*,.pdf,.txt,.md,.doc,.docx,.csv,.json">
+        <div class="attachment-list" id="attachmentList" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">画面比例</span>
+        <div class="segmented" role="radiogroup" aria-label="画面比例">
+          <label><input type="radio" name="aspect" value="square" checked><span><i class="ratio-icon square"></i>方形</span></label>
+          <label><input type="radio" name="aspect" value="portrait"><span><i class="ratio-icon portrait"></i>竖图</span></label>
+          <label><input type="radio" name="aspect" value="landscape"><span><i class="ratio-icon landscape"></i>横图</span></label>
+        </div>
+      </div>
+
+      <div class="option-grid">
+        <label class="select-field">
+          <span>质量</span>
+          <select id="qualitySelect">
+            <option value="high">高</option>
+            <option value="medium">中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <label class="select-field">
+          <span>格式</span>
+          <select id="formatSelect">
+            <option value="png">PNG</option>
+            <option value="webp">WebP</option>
+            <option value="jpeg">JPEG</option>
+          </select>
+        </label>
+        <label class="select-field">
+          <span>背景</span>
+          <select id="backgroundSelect">
+            <option value="auto">自动</option>
+            <option value="opaque">不透明</option>
+            <option value="transparent">透明</option>
+          </select>
+        </label>
+        <label class="select-field">
+          <span>数量</span>
+          <select id="countSelect">
+            <option value="1">1 张</option>
+            <option value="2">2 张</option>
+            <option value="3">3 张</option>
+            <option value="4">4 张</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="generate-button" id="generateButton" type="button" disabled data-testid="generate-button">
+        <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+        <span id="generateButtonText">生成图像</span>
+      </button>
+    </section>
+
+    <section class="results" aria-labelledby="resultsHeading">
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">GALLERY</p>
+          <h2 id="resultsHeading">生成结果</h2>
+        </div>
+        <button class="quiet-button danger" id="clearHistoryButton" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>
+          <span>清空</span>
+        </button>
+      </div>
+
+      <div class="generation-progress" id="generationProgress" hidden aria-live="polite">
+        <div class="progress-visual" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <strong>正在生成图像</strong>
+          <p id="progressText">正在提交到模型服务…</p>
+        </div>
+        <button class="quiet-button" id="cancelButton" type="button">取消</button>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-composition" aria-hidden="true">
+          <span class="empty-tile tile-one"></span>
+          <span class="empty-tile tile-two"></span>
+          <span class="empty-tile tile-three"></span>
+        </div>
+        <h3>等待第一张作品</h3>
+        <p>暂无生成记录</p>
+      </div>
+
+      <div class="history" id="history" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form method="dialog" class="dialog-shell" id="settingsForm">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">CONNECTION</p>
+          <h2>模型设置</h2>
+        </div>
+        <button class="icon-button" type="button" id="closeSettingsButton" aria-label="关闭设置" title="关闭">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="settings-section">
+          <div class="settings-section-title">
+            <span>鉴权</span>
+            <span class="key-status" id="keyStatus">未配置</span>
+          </div>
+          <label class="text-field full-width">
+            <span>API Key</span>
+            <input id="apiKeyInput" type="password" autocomplete="new-password" placeholder="sk-...">
+          </label>
+          <label class="checkbox-row">
+            <input id="clearApiKeyInput" type="checkbox">
+            <span>清除已保存的 Key</span>
+          </label>
+          <p class="security-note">Key 仅写入本程序目录的 <code>config.local.json</code>，不会修改系统环境变量。</p>
+        </div>
+
+        <div class="settings-section settings-grid">
+          <label class="text-field full-width">
+            <span>Base URL</span>
+            <input id="baseUrlInput" type="url" required>
+          </label>
+          <label class="select-field">
+            <span>生图接口</span>
+            <select id="imageApiModeSelect" data-testid="image-api-mode">
+              <option value="images">Images API</option>
+              <option value="responses">Responses 工具</option>
+            </select>
+          </label>
+          <label class="text-field">
+            <span>生图模型</span>
+            <input id="imageModelInput" type="text" required data-testid="image-model-input">
+          </label>
+          <label class="text-field">
+            <span>Images 生成路径</span>
+            <input id="imagesGenerationPathInput" type="text" required>
+          </label>
+          <label class="text-field">
+            <span>Images 编辑路径</span>
+            <input id="imagesEditsPathInput" type="text" required>
+          </label>
+          <label class="text-field">
+            <span>Responses 路径</span>
+            <input id="responsesPathInput" type="text" required>
+          </label>
+          <label class="text-field">
+            <span>文本 Wire API</span>
+            <input value="responses" type="text" disabled>
+          </label>
+          <label class="text-field">
+            <span>提示词/文件模型</span>
+            <input id="modelInput" type="text" required>
+          </label>
+          <label class="text-field">
+            <span>润色模型</span>
+            <input id="reviewModelInput" type="text" required>
+          </label>
+          <label class="select-field">
+            <span>推理强度</span>
+            <select id="reasoningEffortSelect">
+              <option value="xhigh">xhigh</option>
+              <option value="high">high</option>
+              <option value="medium">medium</option>
+              <option value="low">low</option>
+              <option value="minimal">minimal</option>
+              <option value="none">none</option>
+            </select>
+          </label>
+          <label class="switch-row">
+            <span><strong>禁用服务端存储</strong><small>请求中发送 store: false</small></span>
+            <input id="disableStorageInput" type="checkbox" role="switch" checked>
+          </label>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <span class="save-feedback" id="saveFeedback"></span>
+        <button class="secondary-button" type="button" id="cancelSettingsButton">取消</button>
+        <button class="primary-button" type="submit" id="saveSettingsButton">保存设置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="lightbox" id="lightboxDialog">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览" title="关闭">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+    <img id="lightboxImage" alt="生成图像大图预览">
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

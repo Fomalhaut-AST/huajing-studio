@@ -1,0 +1,55 @@
+appId: com.figurecreate.desktop
+productName: FigureCreate
+copyright: Copyright © 2026 FigureCreate
+asar: true
+compression: maximum
+artifactName: FigureCreate-${version}-Setup.${ext}
+
+directories:
+  output: dist
+
+files:
+  - electron/**/*
+  - public/**/*
+  - lib/**/*
+  - server.js
+  - package.json
+  - "!config.local.json"
+  - "!config.local.json.example"
+  - "!data/**/*"
+  - "!test/**/*"
+  - "!dist/**/*"
+  - "!*.log"
+  - "!preview.png"
+
+extraResources:
+  - from: build/icon.ico
+    to: icon.ico
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  executableName: FigureCreate
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: 画境
+  uninstallDisplayName: 画境 - 本地生图工作台
+  installerLanguages:
+    - zh_CN
+  displayLanguageSelector: false
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerSidebar: build/installer-sidebar.bmp
+  uninstallerSidebar: build/installer-sidebar.bmp
+  installerHeader: build/installer-header.bmp

@@ -1,0 +1,26 @@
+{
+  "model_provider": "OpenAI",
+  "model": "gpt-5.5",
+  "review_model": "gpt-5.5",
+  "image_api_mode": "images",
+  "image_model": "gpt-image-2",
+  "model_reasoning_effort": "xhigh",
+  "disable_response_storage": true,
+  "network_access": "enabled",
+  "windows_wsl_setup_acknowledged": true,
+  "model_providers": {
+    "OpenAI": {
+      "name": "OpenAI",
+      "base_url": "https://xuseny.online",
+      "wire_api": "responses",
+      "requires_openai_auth": true,
+      "responses_path": "/responses",
+      "images_generation_path": "/v1/images/generations",
+      "images_edits_path": "/v1/images/edits"
+    }
+  },
+  "features": {
+    "goals": true
+  },
+  "OPENAI_API_KEY": ""
+}
